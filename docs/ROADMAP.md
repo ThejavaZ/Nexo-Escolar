@@ -1,28 +1,33 @@
-# Roadmap de Nexo-Escolar
+# Roadmap de Nexo Escolar
 
-Proyecto de aprendizaje estructurado por sprints, como un proyecto profesional. No hay duración fija: algunos sprints son una tarde, otros varios días. Lo importante es cerrar los criterios de aceptación antes de avanzar.
+Proyecto de aprendizaje estructurado por sprints, siguiendo prácticas de desarrollo profesional. No existe una duración fija: algunos sprints pueden tomar una tarde y otros varios días. Lo importante es cumplir los criterios de aceptación antes de avanzar.
 
-**Regla de arquitectura hexagonal:** no se empieza creando todas las entidades ni todos los repositorios. Se define primero el dominio, los límites de la aplicación y cómo se comunican las capas. Después se construye una funcionalidad completa de extremo a extremo.
+**Objetivo:** construir una plataforma genérica de administración escolar utilizando .NET, arquitectura hexagonal, CQRS, Entity Framework Core y React.
+
+**Regla de arquitectura:** no se crean todas las entidades, repositorios ni handlers de antemano. Primero se entiende el dominio, se establecen sus reglas y se definen los límites de la aplicación. Después se construyen funcionalidades completas de extremo a extremo.
 
 ---
 
 ## Flujo de Git
 
-- Un **rama por sprint**: `sprint/0-preparacion`, `sprint/1-dominio`, etc.
+- Una rama por sprint: `sprint/0-preparacion`, `sprint/1-dominio`, etc.
 - Trabajo sobre la rama del sprint con commits pequeños y frecuentes.
-- Cuando se cumplen todos los criterios de aceptación del sprint:
-  1. Merge a `main`
-  2. Tag: `sprint-N-done`
-  3. Push de `main` y del tag
-- Convención de mensajes: `feat:`, `fix:`, `docs:`, `chore:`, `test:`
-- **Sin criterios cumplidos y sin merge+push, no se avanza al siguiente sprint.**
+- Cuando se cumplen todos los criterios de aceptación:
+  1. Merge a `main`.
+  2. Tag: `sprint-N-done`.
+  3. Push de `main` y del tag.
+- Convención de mensajes: `feat:`, `fix:`, `docs:`, `chore:`, `test:`.
+- Sin criterios cumplidos y sin merge + push, no se avanza al siguiente sprint.
 
 ```bash
-git switch -c sprint/0-preparacion
-# ... trabajo y commits ...
-git switch main && git merge sprint/0-preparacion
-git tag sprint-0-done
-git push origin main sprint-0-done
+git switch -c sprint/1-dominio
+
+# Trabajo y commits
+
+git switch main
+git merge sprint/1-dominio
+git tag sprint-1-done
+git push origin main sprint-1-done
 ```
 
 ---
@@ -33,114 +38,148 @@ git push origin main sprint-0-done
 
 **Estado:** [x] Completado
 
-**Objetivo:** que la solución compile y tenga una estructura consistente antes de programar funcionalidad escolar.
+**Objetivo:** preparar una solución consistente antes de implementar funcionalidad escolar.
 
-- [x] Verificar que `NexoEscolar.slnx` contiene todos los proyectos correctos
-- [x] Confirmar que todos los proyectos apuntan a `net10.0`
-- [x] Verificar las referencias entre proyectos
-- [x] Eliminar las clases `Class1.cs` generadas por las plantillas
-- [x] Revisar el código inicial generado en `School.Api`
-- [x] Configurar nullable reference types y convenciones básicas
-- [x] Crear un `.gitignore` adecuado para .NET y frontend
-- [x] Limpiar artefactos de build (`bin/`, `obj/`) del repositorio
-- [x] Documentar las responsabilidades de cada proyecto (`docs/DECISIONES.md`)
-- [x] Docker: `Dockerfile` multi-stage, `docker-compose.yml` con PostgreSQL
+- [x] Crear la solución .NET.
+- [x] Configurar los proyectos de la arquitectura hexagonal.
+- [x] Configurar .NET 10.
+- [x] Verificar las referencias entre proyectos.
+- [x] Eliminar clases generadas innecesarias.
+- [x] Configurar nullable reference types.
+- [x] Crear `.gitignore` para backend y frontend.
+- [x] Limpiar artefactos de compilación.
+- [x] Documentar las responsabilidades de cada proyecto.
+- [x] Configurar Docker Compose con PostgreSQL.
+- [x] Preparar la estructura inicial del repositorio.
 
-No agregar todavía JWT, migraciones complejas ni decenas de paquetes.
+**Nota:** los nombres vigentes de la solución y los proyectos son `School.slnx` y `School.Web`. La documentación debe mantenerse alineada con la estructura real del repositorio.
 
-**Criterio de aceptación:** la solución compila, las pruebas se ejecutan y las dependencias están correctamente configuradas.
-
----
+**Criterio de aceptación:** solución compilable, referencias correctas y entorno de desarrollo preparado.
 
 ### Sprint 1 — Dominio y reglas de negocio
 
 **Estado:** [ ] Por comenzar
 
-**Objetivo:** definir el primer modelo de negocio sin depender de ASP.NET, SQL ni frameworks externos.
+**Objetivo:** diseñar el dominio académico de Nexo Escolar sin depender de frameworks externos ni detalles de persistencia.
 
-Empieza con alumnos; deja docentes, pagos y calificaciones para después.
+El modelo inicial contempla:
 
-- [ ] Identificar los conceptos del dominio escolar
-- [ ] Definir qué representa un alumno dentro del sistema
-- [ ] Determinar qué información es obligatoria y cuál es opcional
-- [ ] Identificar las invariantes y restricciones del negocio
-- [ ] Diseñar las entidades y objetos de valor que realmente se necesiten
-- [ ] Definir cómo se representan los errores de negocio
-- [ ] Escribir pruebas unitarias para las reglas implementadas
+- [ ] `Student`: información y estado del alumno.
+- [ ] `Teacher`: información y estado del docente.
+- [ ] `SchoolYear`: administración de ciclos escolares.
+- [ ] `Group`: grupos independientes por ciclo escolar.
+- [ ] `Subject`: catálogo global de materias.
+- [ ] `Enrollment`: inscripción de alumnos a grupos.
+- [ ] `TeachingAssignment`: asignaciones temporales de docentes y materias.
 
-Todo esto vive principalmente en `School.Domain`.
+**Reglas de negocio acordadas:**
 
-**Regla:** el dominio no debe conocer `NpgsqlConnection`, `HttpContext`, controladores, JSON ni servicios de ASP.NET. No diseñar entidades para todos los módulos futuros: modelo mínimo que resuelva el problema actual.
+- Un grupo pertenece a un único ciclo escolar.
+- Un alumno puede tener solamente una inscripción activa por ciclo escolar.
+- Los cambios de grupo generan una nueva inscripción; no modifican el historial anterior.
+- Cada nuevo ciclo requiere una nueva inscripción.
+- No se generan promociones automáticas entre ciclos.
+- Un grupo y una materia tienen un solo docente responsable en cada momento.
+- Las asignaciones docentes conservan su historial.
+- Las materias pertenecen a un catálogo global.
+- Los nombres de las materias no pueden duplicarse.
+- Un ciclo escolar tiene fechas de inicio y finalización válidas.
+- Las operaciones académicas deben respetar el estado administrativo del ciclo.
 
-**Criterio de aceptación:** las reglas de negocio del alumno están implementadas y cubiertas por pruebas unitarias en `School.Domain`.
+**Trabajo técnico:**
 
----
+- [ ] Definir `Entity` y `AggregateRoot`.
+- [ ] Confirmar los límites de los siete agregados.
+- [ ] Implementar invariantes y comportamientos del dominio.
+- [ ] Definir errores de dominio.
+- [ ] Identificar validaciones que requieren consultar otros agregados.
+- [ ] Escribir pruebas unitarias con NUnit.
+- [ ] Revisar que el dominio no tenga dependencias de EF Core, Npgsql o ASP.NET Core.
 
-### Sprint 2 — Aplicación y puertos
+No implementar todavía repositorios, controladores ni migraciones.
+
+**Criterio de aceptación:** los siete agregados iniciales tienen responsabilidades definidas, las reglas de negocio implementadas están cubiertas por pruebas y el dominio compila independientemente.
+
+### Sprint 2 — Aplicación, puertos y CQRS
 
 **Estado:** [ ] Por comenzar
 
-**Objetivo:** definir qué puede hacer el sistema y qué necesita del exterior para hacerlo.
+**Objetivo:** definir las operaciones que ofrece el sistema y separar explícitamente las responsabilidades de lectura y escritura.
 
 En `School.Application`:
 
-- [ ] Casos de uso
-- [ ] Contratos de entrada y salida
-- [ ] Puertos para operaciones externas (persistencia)
-- [ ] DTO específicos de los casos de uso, cuando sean necesarios
-- [ ] Coordinación y validación de las operaciones
+- [ ] Definir la estructura de Commands y Queries.
+- [ ] Crear contratos de entrada y salida.
+- [ ] Implementar handlers para las operaciones necesarias.
+- [ ] Definir los puertos de persistencia.
+- [ ] Definir DTO de lectura y escritura.
+- [ ] Coordinar operaciones que involucren varios agregados.
+- [ ] Definir el manejo de errores de aplicación.
+- [ ] Definir validaciones de los casos de uso.
 
-Pensar en la operación «registrar alumno» sin implementarla todavía: ¿qué información recibe? ¿qué reglas debe cumplir? ¿qué necesita guardar? ¿qué resultado devuelve si hay conflicto?
+**Reglas CQRS:**
 
-No hace falta MediatR, CQRS completo ni una interfaz por cada clase. Empezar con clases y contratos explícitos; más abstracciones solo cuando aporten valor.
+- Commands representan operaciones que modifican el estado.
+- Queries representan operaciones de consulta.
+- Los modelos de lectura pueden ser diferentes de las entidades del dominio.
+- Las consultas no deben modificar el estado.
+- Inicialmente se utilizará una única base de datos PostgreSQL.
+- No se implementarán bases de datos independientes para lectura y escritura.
+- No se requiere MediatR: se evaluará una implementación explícita y ligera.
+- No se agregará Event Sourcing ni mensajería.
 
-**Criterio de aceptación:** se puede describir y probar el caso de uso sin conectarse a PostgreSQL ni iniciar un servidor HTTP.
-
----
+**Criterio de aceptación:** los casos de uso principales pueden probarse sin iniciar PostgreSQL ni un servidor HTTP. Commands y Queries tienen responsabilidades diferenciadas.
 
 ### Sprint 3 — Infraestructura y PostgreSQL
 
 **Estado:** [ ] Por comenzar
 
-**Objetivo:** implementar los detalles técnicos que la aplicación necesita.
+**Objetivo:** implementar los adaptadores técnicos que necesita Application.
 
 En `School.Infrastructure`:
 
-- [ ] Definir la configuración de PostgreSQL
-- [ ] Crear el mecanismo para obtener conexiones con Npgsql
-- [ ] Implementar los puertos de persistencia definidos en Application
-- [ ] Usar consultas SQL parametrizadas con ADO.NET
-- [ ] Gestionar correctamente conexiones, comandos y lectores
-- [ ] Definir transacciones para operaciones que lo requieran
-- [ ] Versionar los scripts de creación y evolución de la base de datos
+- [ ] Configurar PostgreSQL mediante Npgsql.
+- [ ] Crear `SchoolDbContext`.
+- [ ] Configurar entidades mediante `IEntityTypeConfiguration<T>`.
+- [ ] Implementar los puertos de persistencia.
+- [ ] Configurar las relaciones y restricciones de integridad.
+- [ ] Crear las migraciones de EF Core.
+- [ ] Definir transacciones para operaciones que lo requieran.
+- [ ] Implementar consultas especializadas para los modelos de lectura.
+- [ ] Verificar restricciones de unicidad y consistencia.
+- [ ] Documentar el procedimiento para aplicar migraciones.
 
-Aquí entra lo aprendido en Warehouse API. Sin ORM: SQL explícito. Sin `Repository<T>` genérico que oculte todas las consultas.
+**Reglas técnicas:**
 
-**Criterio de aceptación:** los adaptadores pueden acceder a PostgreSQL y ejecutar las operaciones requeridas sin trasladar detalles de la base de datos al dominio.
+- EF Core y `DbContext` permanecen en Infrastructure.
+- Las entidades de dominio no dependen de EF Core.
+- No se expone `IQueryable` hacia Application.
+- No se crea un repositorio genérico automáticamente.
+- No se agrega una Unit of Work adicional sin una necesidad real.
+- Las migraciones se administran desde Infrastructure.
+- No se ejecutan migraciones automáticamente en producción al iniciar la API.
 
----
+**Criterio de aceptación:** los adaptadores implementan los puertos de Application y pueden operar sobre PostgreSQL sin trasladar detalles de persistencia al dominio.
 
 ### Sprint 4 — API y composición
 
 **Estado:** [ ] Por comenzar
 
-**Objetivo:** conectar el mundo HTTP con la lógica de aplicación.
+**Objetivo:** conectar los casos de uso con el mundo HTTP.
 
-En `School.Api`:
+En `School.Web`:
 
-- [ ] Configurar la inyección de dependencias
-- [ ] Registrar los adaptadores de infraestructura
-- [ ] Exponer los endpoints necesarios para el caso de uso
-- [ ] Validar el formato de las solicitudes
-- [ ] Traducir resultados y errores a códigos HTTP apropiados
-- [ ] Configurar OpenAPI
-- [ ] Probar los endpoints con un cliente HTTP
+- [ ] Configurar inyección de dependencias.
+- [ ] Registrar los handlers y adaptadores.
+- [ ] Configurar la composición de la aplicación.
+- [ ] Exponer endpoints para Commands y Queries.
+- [ ] Validar las solicitudes HTTP.
+- [ ] Traducir resultados y errores a respuestas HTTP.
+- [ ] Configurar OpenAPI.
+- [ ] Configurar logging y manejo centralizado de excepciones.
+- [ ] Probar los endpoints con un cliente HTTP.
 
-Distinguir dos validaciones: una solicitud HTTP mal formada no es lo mismo que una operación que viola una regla de negocio.
-
-**Criterio de aceptación:** se puede invocar el endpoint y recorrer toda la cadena hasta la persistencia.
-
----
+**Criterio de aceptación:** es posible ejecutar una operación completa desde HTTP, pasando por Application e Infrastructure hasta PostgreSQL.
 
 ### Sprint 5 — Pruebas y calidad
 
@@ -148,75 +187,104 @@ Distinguir dos validaciones: una solicitud HTTP mal formada no es lo mismo que u
 
 Se mantiene NUnit.
 
-- [ ] Pruebas unitarias para las reglas del dominio
-- [ ] Pruebas de aplicación con dobles de prueba para los puertos
-- [ ] Pruebas de integración para los adaptadores PostgreSQL
-- [ ] Pruebas de integración HTTP para los endpoints críticos
-- [ ] Verificar errores, casos límite y resultados inesperados
+- [ ] Pruebas unitarias de las entidades y agregados.
+- [ ] Pruebas de invariantes del dominio.
+- [ ] Pruebas de handlers y casos de uso.
+- [ ] Dobles de prueba para los puertos de Application.
+- [ ] Pruebas de integración de EF Core y PostgreSQL.
+- [ ] Pruebas de restricciones de integridad.
+- [ ] Pruebas HTTP para endpoints críticos.
+- [ ] Verificar concurrencia en operaciones que requieren unicidad.
+- [ ] Revisar errores y casos límite.
 
-Las pruebas unitarias no deben necesitar una base de datos real. Las de integración sí pueden usar una base de prueba aislada.
+Las pruebas unitarias no necesitan PostgreSQL. Las pruebas de integración deben utilizar una base de datos aislada.
 
-**Criterio de aceptación:** se puede demostrar que las reglas y el flujo principal funcionan, y detectar regresiones automáticamente.
-
----
+**Criterio de aceptación:** las reglas de negocio, los casos de uso y los flujos críticos cuentan con pruebas automatizadas y detectan regresiones.
 
 ### Sprint 6 — Primer módulo escolar completo
 
 **Estado:** [ ] Por comenzar
 
-El sprint que convierte la arquitectura en una funcionalidad útil.
+**Objetivo:** convertir la arquitectura en funcionalidad útil.
 
-- [ ] Registrar alumnos
-- [ ] Consultar el detalle de un alumno
-- [ ] Listar alumnos con paginación
-- [ ] Filtrar y buscar alumnos
-- [ ] Actualizar sus datos
-- [ ] Definir cómo se gestionan las bajas, si el negocio las necesita
-- [ ] Documentar los endpoints y sus respuestas
+El primer módulo será Students.
 
-Reutilizar lo aprendido en Warehouse sobre filtros y consultas paginadas, adaptándolo a las necesidades escolares.
+- [ ] Registrar alumnos.
+- [ ] Consultar un alumno por identificador.
+- [ ] Listar alumnos con paginación.
+- [ ] Buscar y filtrar alumnos.
+- [ ] Actualizar información personal.
+- [ ] Activar y desactivar alumnos.
+- [ ] Definir los contratos de respuesta.
+- [ ] Documentar los endpoints.
 
-**Criterio de aceptación:** el módulo de alumnos funciona de extremo a extremo y está documentado.
+Se reutilizarán los conocimientos de paginación, filtros y modelos de consulta aprendidos en Warehouse API.
 
----
+**Criterio de aceptación:** el módulo de alumnos funciona de extremo a extremo, está probado y documentado.
 
 ### Sprint 7 — Seguridad y auditoría
 
 **Estado:** [ ] Por comenzar
 
-- [ ] Implementar autenticación
-- [ ] Definir roles y políticas de autorización
-- [ ] Proteger los endpoints en el servidor
-- [ ] Registrar acciones relevantes en una bitácora
-- [ ] No almacenar contraseñas en texto plano
-- [ ] Evitar exponer datos personales innecesarios
+- [ ] Implementar autenticación.
+- [ ] Definir usuarios, roles y políticas de autorización.
+- [ ] Proteger los endpoints.
+- [ ] Registrar acciones relevantes en una bitácora.
+- [ ] Proteger credenciales y contraseñas.
+- [ ] Evitar exponer datos personales innecesarios.
+- [ ] Definir las políticas de acceso a la información académica.
 
 No construir todos los permisos antes de tener claros los usuarios y los módulos del sistema.
 
 **Criterio de aceptación:** los endpoints están protegidos y las acciones relevantes quedan registradas.
 
----
-
 ### Sprint 8 — Frontend administrativo
 
 **Estado:** [ ] Por comenzar
 
-El frontend consume la API existente; no duplica sus reglas de negocio.
+El frontend consume la API existente y no duplica reglas de negocio.
 
-- [ ] Inicializar React, TypeScript y Vite (ya hecho a nivel de scaffold)
-- [ ] Configurar navegación y estructura visual
-- [ ] Crear el cliente HTTP
-- [ ] Implementar las pantallas de alumnos
-- [ ] Gestionar estados de carga, errores y formularios
-- [ ] Integrar autenticación y permisos cuando el backend esté preparado
-- [ ] Verificar que las operaciones funcionan desde la interfaz
+Stack:
 
-**Criterio de aceptación:** se puede administrar el módulo de alumnos desde el navegador contra la API real.
+- React.
+- TypeScript.
+- Vite.
+- TanStack Query.
+- React Hook Form.
+- Zod.
+
+Trabajo:
+
+- [ ] Configurar navegación y estructura visual.
+- [ ] Crear el cliente HTTP.
+- [ ] Implementar las pantallas de alumnos.
+- [ ] Gestionar estados de carga y errores.
+- [ ] Implementar formularios y validaciones de interfaz.
+- [ ] Integrar autenticación y permisos.
+- [ ] Verificar las operaciones contra la API real.
+
+**Criterio de aceptación:** es posible administrar el módulo de alumnos desde el navegador utilizando el backend real.
+
+---
+
+## Posibles extensiones futuras
+
+No forman parte del MVP ni bloquean los sprints iniciales.
+
+- Promoción automática de alumnos entre ciclos.
+- Planes de estudio y programas curriculares.
+- Calificaciones y evaluaciones.
+- Asistencia.
+- Tutores y contactos de emergencia.
+- Reportes académicos avanzados.
+- Notificaciones.
+- Separación física de modelos de lectura y escritura si la escala lo justifica.
 
 ---
 
 ## Regla de avance
 
 > Antes de crear una clase, debo poder explicar qué responsabilidad tiene, qué problema resuelve y por qué pertenece a esa capa.
+> Antes de implementar una funcionalidad, debo poder explicar qué necesidad del negocio resuelve y qué reglas debe respetar.
 
-Así se aprende arquitectura hexagonal de verdad, en lugar de distribuir archivos entre cuatro carpetas.
+La arquitectura debe ayudar a resolver problemas reales, no convertirse en una colección de patrones y abstracciones innecesarias.

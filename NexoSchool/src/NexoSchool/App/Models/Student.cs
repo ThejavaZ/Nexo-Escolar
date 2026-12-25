@@ -10,5 +10,7 @@ namespace Nexo.App.Models;
 /// </summary>
 public sealed class Student : Entity
 {
-
+    public string LastName { get; set; } = null!;
+    public string? Email { get; set; } = null!;
+    public DateTimeOffset DateOfBirth { get; set; }
 }

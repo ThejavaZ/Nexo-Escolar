@@ -7,4 +7,3 @@ obj/
 !.env.example
 Storage/*
 !Storage/.gitkeep
-Database/*.db*

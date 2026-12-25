@@ -1,6 +1,6 @@
-using NexoSchool.Models;
+using Nexo.Models;
 
-namespace NexoSchool.App.Http.Contracts;
+namespace Nexo.App.Http.Contracts;
 
 /// <summary>
 /// What the API exposes about a user.

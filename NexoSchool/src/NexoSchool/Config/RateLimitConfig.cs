@@ -1,6 +1,6 @@
 using System.Threading.RateLimiting;
 
-namespace NexoSchool.Config;
+namespace Nexo.Config;
 
 /// <summary>
 /// Registers a fixed-window rate limit keyed by remote IP address.

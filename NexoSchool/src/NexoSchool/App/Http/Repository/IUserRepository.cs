@@ -1,8 +1,8 @@
-using NexoSchool.Common;
-using NexoSchool.Models;
+using Nexo.Common;
+using Nexo.Models;
 using Laranet.Data.Pagination;
 
-namespace NexoSchool.App.Http.Repository;
+namespace Nexo.App.Http.Repository;
 
 /// <summary>
 /// Data access for <see cref="User"/>. Replace with your own pattern if the project

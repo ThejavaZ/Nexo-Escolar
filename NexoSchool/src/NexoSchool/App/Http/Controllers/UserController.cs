@@ -1,13 +1,13 @@
-using NexoSchool.App.Http.Contracts;
-using NexoSchool.App.Http.Requests;
-using NexoSchool.Common;
-using NexoSchool.Services.Interfaces;
+using Nexo.App.Http.Contracts;
+using Nexo.App.Http.Requests;
+using Nexo.Common;
+using Nexo.Services.Interfaces;
 using Laranet.AspNetCore.Extensions;
 using Laranet.Data.Pagination;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace NexoSchool.App.Http.Controllers;
+namespace Nexo.App.Http.Controllers;
 
 /// <summary>
 /// User endpoints. The controller receives the request, calls the service, and returns

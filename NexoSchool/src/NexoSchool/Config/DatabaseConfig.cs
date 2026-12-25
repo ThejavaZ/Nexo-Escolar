@@ -1,8 +1,8 @@
-using NexoSchool.DbContexts;
+using Nexo.DbContexts;
 using Laranet.EntityFrameworkCore.Extensions;
 using Microsoft.EntityFrameworkCore;
 
-namespace NexoSchool.Config;
+namespace Nexo.Config;
 
 /// <summary>
 /// DbContext registration, including the Laranet conventions that
@@ -33,9 +33,10 @@ public static class DatabaseConfiguration
                 "run 'dotnet user-secrets set \"ConnectionStrings:DefaultConnection\" \"<value>\"'.");
         }
 
-
+        // SQLite creates the file but not the directory; keep it under Database/.
+        Directory.CreateDirectory(Path.Combine(environment.ContentRootPath, "Database"));
         services.AddDbContext<AppDbContext>(options =>
-            options.UseSqlServer(connectionString, sql => sql.EnableRetryOnFailure())
+            options.UseSqlite(connectionString)
                 .AddLaranetAuditing()
                 .AddLaranetSoftDelete());
 

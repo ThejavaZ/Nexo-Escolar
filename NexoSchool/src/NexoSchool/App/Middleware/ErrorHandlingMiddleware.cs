@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace NexoSchool.App.Middleware;
+namespace Nexo.App.Middleware;
 
 /// <summary>
 /// Converts unhandled exceptions into an RFC 7807 problem response.

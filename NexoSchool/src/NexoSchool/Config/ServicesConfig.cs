@@ -1,9 +1,9 @@
-using NexoSchool.App.Http.Repository;
-using NexoSchool.Database.Seeders;
-using NexoSchool.Services;
-using NexoSchool.Services.Interfaces;
+using Nexo.App.Http.Repository;
+using Nexo.Database.Seeders;
+using Nexo.Services;
+using Nexo.Services.Interfaces;
 
-namespace NexoSchool.Config;
+namespace Nexo.Config;
 
 /// <summary>
 /// Registers the application services and their collaborators.

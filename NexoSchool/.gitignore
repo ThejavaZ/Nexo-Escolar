@@ -5,7 +5,6 @@ obj/
 .env
 .env.*
 !.env.example
-.laranet/tools/
-wwwroot/css/app.css
 Storage/*
 !Storage/.gitkeep
+Database/*.db*

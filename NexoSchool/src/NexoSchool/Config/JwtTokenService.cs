@@ -3,7 +3,7 @@ using System.Security.Claims;
 using System.Text;
 using Microsoft.IdentityModel.Tokens;
 
-namespace NexoSchool.Config;
+namespace Nexo.Config;
 
 /// <summary>
 /// Issues the access tokens returned by the auth endpoints.
@@ -24,8 +24,8 @@ public sealed class JwtTokenService(IConfiguration configuration, TimeProvider c
     {
         var secret = configuration["Auth:Secret"]
             ?? throw new InvalidOperationException("Auth:Secret is not configured.");
-        var issuer = configuration["Auth:Issuer"] ?? "NexoSchool";
-        var audience = configuration["Auth:Audience"] ?? "NexoSchool.Client";
+        var issuer = configuration["Auth:Issuer"] ?? "Nexo";
+        var audience = configuration["Auth:Audience"] ?? "Nexo.Client";
         var lifetime = AuthenticationConfig.GetAccessTokenLifetime(configuration);
         var now = clock.GetUtcNow();
         var expires = now + lifetime;

@@ -1,14 +1,14 @@
 # NexoSchool
 
-Project generated with [Laranet](https://github.com/TheJavaZ/Laranet) 0.4.9.
-Database provider: `sqlserver`.
+Project generated with [Laranet](https://github.com/TheJavaZ/Laranet) 0.4.10.
+Database provider: `sqlite`.
 
 ## Configuration
 
 Secrets are never committed. Set them with user-secrets in development:
 
 ```bash
-dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Server=localhost;Database=NexoSchool;Trusted_Connection=True;TrustServerCertificate=True"
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Data Source=Database/NexoSchool.db"
 dotnet user-secrets set "Auth:Secret" "<at least 32 characters>"
 dotnet user-secrets set "Seed:AdminPassword" "<administrator password>"
 ```
@@ -23,18 +23,10 @@ dotnet build
 dotnet run
 ```
 
-`dotnet build` compiles Tailwind CSS v4 first into `wwwroot/css/app.css` (incremental,
-single standalone binary, no Node.js/npm/Vite). To iterate on styles:
+Styles live in `wwwroot/css/app.css` as plain vanilla CSS: edit the file directly and
+refresh the browser. There is no CSS build step, no Node.js/npm, and no external CLI.
 
-```bash
-scripts/tailwind.sh --watch        # Windows: scripts/tailwind.ps1 --watch
-```
-
-The CLI binary is pinned to `v4.3.5`, checksum-verified, and cached in
-`~/.laranet/tools` (override with `LARANET_TAILWIND_DIR`). Nothing in `.laranet/` is
-committed. Set `LaranetTailwindSkip=true` to skip CSS compilation when needed.
-
-- `GET /` — welcome page rendered with the compiled Tailwind stylesheet.
+- `GET /` — welcome page styled with `wwwroot/css/app.css`.
 - `GET /health` — health check.
 - `/scalar/v1` — API reference in Development.
 - `POST /api/Auth/register` and `POST /api/Auth/login` — Identity-backed auth returning a JWT.
@@ -86,7 +78,8 @@ connection string through user-secrets instead of `.env`.
 
 ## Static files and storage
 
-- `wwwroot/` is the native web root: `/css/app.css`, `/favicon.svg`, and any static
+- `wwwroot/` is the native web root: `/css/app.css` (versioned plain CSS),
+  `/js/app.js` (plain JavaScript loaded with `defer`), `/favicon.svg`, and any static
   assets you add are served directly by ASP.NET Core.
 - `Storage/` is outside the web root (`Storage/uploads`, `Storage/logs`) and ignored
   by git except for `.gitkeep`. Never serve `Storage/` with static-file middleware;
@@ -99,6 +92,7 @@ connection string through user-secrets instead of `.env`.
 - `Common/` — entity and paging base types. Replace or extend them for your domain.
 - `Database/` — `AppDbContext`, configurations, design-time factory, seeders, migrations.
 - `Routes/` — endpoint registration split between API and web.
-- `Styles/` and `scripts/` — Tailwind CSS entry and pinned standalone CLI build scripts.
+- `wwwroot/css/app.css` — plain vanilla stylesheet, versioned and served directly.
+- `wwwroot/js/app.js` — plain JavaScript entry point, loaded by `Welcome.cshtml`.
 
 Files marked `STUB — replace` are examples meant to be replaced by your domain.

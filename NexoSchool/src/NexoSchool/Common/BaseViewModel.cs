@@ -1,4 +1,4 @@
-namespace NexoSchool.Common;
+namespace Nexo.Common;
 
 /// <summary>
 /// Base shape for returned view models.

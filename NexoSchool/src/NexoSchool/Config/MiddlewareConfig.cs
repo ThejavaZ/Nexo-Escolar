@@ -1,6 +1,6 @@
-using NexoSchool.App.Middleware;
+using Nexo.App.Middleware;
 
-namespace NexoSchool.Config;
+namespace Nexo.Config;
 
 /// <summary>
 /// Builds the HTTP pipeline. One entry per middleware, in execution order.

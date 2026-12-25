@@ -1,7 +1,7 @@
-using NexoSchool.Config;
-using NexoSchool.Database.Seeders;
-using NexoSchool.DbContexts;
-using NexoSchool.Routes;
+using Nexo.Config;
+using Nexo.Database.Seeders;
+using Nexo.DbContexts;
+using Nexo.Routes;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);

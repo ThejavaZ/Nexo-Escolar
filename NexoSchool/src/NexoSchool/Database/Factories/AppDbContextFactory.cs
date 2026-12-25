@@ -1,10 +1,10 @@
 using System.Reflection;
-using NexoSchool.DbContexts;
+using Nexo.DbContexts;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 using Microsoft.Extensions.Configuration;
 
-namespace NexoSchool.Database.Factories;
+namespace Nexo.Database.Factories;
 
 /// <summary>
 /// Design-time factory so <c>dotnet ef migrations</c> works without starting the app.
@@ -26,7 +26,7 @@ public sealed class AppDbContextFactory
 
         var optionsBuilder = new DbContextOptionsBuilder<AppDbContext>();
 
-        optionsBuilder.UseSqlServer(connectionString, sql => sql.EnableRetryOnFailure());
+        optionsBuilder.UseSqlite(connectionString);
 
         return new AppDbContext(optionsBuilder.Options);
     }

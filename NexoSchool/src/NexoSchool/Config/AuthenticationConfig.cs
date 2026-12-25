@@ -1,12 +1,12 @@
 using System.Text;
-using NexoSchool.DbContexts;
-using NexoSchool.Models;
+using Nexo.DbContexts;
+using Nexo.Models;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;
 
-namespace NexoSchool.Config;
+namespace Nexo.Config;
 
 /// <summary>
 /// Registers ASP.NET Core Identity and JWT bearer authentication.
@@ -58,8 +58,8 @@ public static class AuthenticationConfig
                 "the Auth__Secret environment variable. Never commit it.");
         }
 
-        var issuer = configuration["Auth:Issuer"] ?? "NexoSchool";
-        var audience = configuration["Auth:Audience"] ?? "NexoSchool.Client";
+        var issuer = configuration["Auth:Issuer"] ?? "Nexo";
+        var audience = configuration["Auth:Audience"] ?? "Nexo.Client";
         var accessTokenMinutes = int.TryParse(
             configuration["Auth:AccessTokenMinutes"],
             out var configuredMinutes)

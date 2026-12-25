@@ -1,7 +1,7 @@
-using NexoSchool.Models;
+using Nexo.Models;
 using Microsoft.AspNetCore.Identity;
 
-namespace NexoSchool.Database.Seeders;
+namespace Nexo.Database.Seeders;
 
 /// <summary>
 /// Creates the first administrator so a fresh database is usable without a manual

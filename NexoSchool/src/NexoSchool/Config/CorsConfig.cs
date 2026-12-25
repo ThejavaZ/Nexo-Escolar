@@ -1,4 +1,4 @@
-namespace NexoSchool.Config;
+namespace Nexo.Config;
 
 /// <summary>
 /// Registers the CORS policy used by the application.

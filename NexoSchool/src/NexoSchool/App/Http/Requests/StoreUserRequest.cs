@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace NexoSchool.App.Http.Requests;
+namespace Nexo.App.Http.Requests;
 
 /// <summary>
 /// Payload for creating a user.

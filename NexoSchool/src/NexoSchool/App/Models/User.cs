@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 using Laranet.EntityFrameworkCore.Conventions;
 using Microsoft.AspNetCore.Identity;
 
-namespace NexoSchool.Models;
+namespace Nexo.Models;
 
 /// <summary>
 /// Application user. Identity owns the credentials and the <c>AspNetUsers</c> table;

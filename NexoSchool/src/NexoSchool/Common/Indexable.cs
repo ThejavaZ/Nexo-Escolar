@@ -1,4 +1,4 @@
-namespace NexoSchool.Common;
+namespace Nexo.Common;
 
 /// <summary>
 /// Contract for a type that can be listed, searched, and paged.

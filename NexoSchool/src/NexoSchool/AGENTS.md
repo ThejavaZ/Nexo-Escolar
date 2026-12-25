@@ -1,7 +1,7 @@
 # NexoSchool
 
 Generated with [Laranet](https://github.com/TheJavaZ/Laranet) 0.4.10.
-Database provider: `sqlite`.
+Database provider: `sqlserver`.
 
 ## Layout
 

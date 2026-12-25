@@ -26,7 +26,7 @@ public sealed class AppDbContextFactory
 
         var optionsBuilder = new DbContextOptionsBuilder<AppDbContext>();
 
-        optionsBuilder.UseSqlite(connectionString);
+        optionsBuilder.UseSqlServer(connectionString, sql => sql.EnableRetryOnFailure());
 
         return new AppDbContext(optionsBuilder.Options);
     }

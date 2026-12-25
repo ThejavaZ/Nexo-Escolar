@@ -1,14 +1,14 @@
 # NexoSchool
 
 Project generated with [Laranet](https://github.com/TheJavaZ/Laranet) 0.4.10.
-Database provider: `sqlite`.
+Database provider: `sqlserver`.
 
 ## Configuration
 
 Secrets are never committed. Set them with user-secrets in development:
 
 ```bash
-dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Data Source=Database/NexoSchool.db"
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Server=localhost;Database=NexoSchool;Trusted_Connection=True;TrustServerCertificate=True"
 dotnet user-secrets set "Auth:Secret" "<at least 32 characters>"
 dotnet user-secrets set "Seed:AdminPassword" "<administrator password>"
 ```

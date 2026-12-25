@@ -27,12 +27,12 @@ public sealed class UserConfiguration : IEntityTypeConfiguration<User>
         // never be registered again.
         builder.HasIndex(user => user.Email)
             .IsUnique()
-            .HasFilter("\"IsDeleted\" = 0");
+            .HasFilter("[IsDeleted] = 0");
 
         builder.HasIndex(user => user.NormalizedUserName)
             .HasDatabaseName("UserNameIndex")
             .IsUnique()
-            .HasFilter("\"IsDeleted\" = 0");
+            .HasFilter("[IsDeleted] = 0");
 
         builder.Property(user => user.Name)
             .HasMaxLength(100);

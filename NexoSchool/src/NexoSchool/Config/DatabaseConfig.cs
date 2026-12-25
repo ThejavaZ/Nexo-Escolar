@@ -33,10 +33,9 @@ public static class DatabaseConfiguration
                 "run 'dotnet user-secrets set \"ConnectionStrings:DefaultConnection\" \"<value>\"'.");
         }
 
-        // SQLite creates the file but not the directory; keep it under Database/.
-        Directory.CreateDirectory(Path.Combine(environment.ContentRootPath, "Database"));
+
         services.AddDbContext<AppDbContext>(options =>
-            options.UseSqlite(connectionString)
+            options.UseSqlServer(connectionString, sql => sql.EnableRetryOnFailure())
                 .AddLaranetAuditing()
                 .AddLaranetSoftDelete());
 

@@ -1,13 +1,14 @@
 # Development stack for NexoSchool.
 #
-# `docker compose up` starts only the default dependencies (Mailpit).
+# `docker compose up` starts only the default dependencies (the database and Mailpit).
 # The application is opt-in:
 #
 #   docker compose --profile full up --build
 #   docker compose --profile cache up -d   # optional Redis
 #
 # Variables come from .env (copy .env.example first); .env is ignored by git.
-# SQLite is a local file (Database/NexoSchool.db); no DB_HOST override is needed.
+# DB_HOST=localhost is for the app running on the host. Inside the app container,
+# the compose file overrides DB_HOST with the compose service name ("db").
 
 services:
   mailpit:
@@ -24,7 +25,22 @@ services:
       timeout: 3s
       retries: 12
 
-  # SQLite is a local file (Database/NexoSchool.db); no database container is needed.
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    restart: unless-stopped
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${DB_SA_PASSWORD}
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -C -Q \"SELECT 1\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
   redis:
     image: redis:8.2-alpine
     profiles: ["cache"]
@@ -51,10 +67,14 @@ services:
       - "8080:8080"
     environment:
       ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__DefaultConnection: "Server=db;Database=NexoSchool;User Id=sa;Password=${DB_SA_PASSWORD};TrustServerCertificate=True"
     depends_on:
       mailpit:
+        condition: service_healthy
+      db:
         condition: service_healthy
 
 volumes:
   mailpit-data:
+  sqlserver-data:
   redis-data:

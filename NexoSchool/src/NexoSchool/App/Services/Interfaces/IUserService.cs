@@ -1,8 +1,8 @@
-using Nexo.Common;
-using Nexo.Models;
+using NexoSchool.Common;
+using NexoSchool.Models;
 using Laranet.Data.Pagination;
 
-namespace Nexo.Services.Interfaces;
+namespace NexoSchool.Services.Interfaces;
 
 /// <summary>
 /// User use cases. Signatures take primitives rather than HTTP payloads so the same

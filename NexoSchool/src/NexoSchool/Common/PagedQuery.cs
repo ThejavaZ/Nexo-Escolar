@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace Nexo.Common;
+namespace NexoSchool.Common;
 
 /// <summary>
 /// Paging, search and sorting inputs shared by list endpoints.

@@ -1,6 +1,6 @@
 using Laranet.AspNetCore.Validation;
 
-namespace Nexo.Config;
+namespace NexoSchool.Config;
 
 /// <summary>
 /// Registers FluentValidation validators and the controller action filter.

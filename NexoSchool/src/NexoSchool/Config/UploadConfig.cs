@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Http.Features;
 
-namespace Nexo.Config;
+namespace NexoSchool.Config;
 
 /// <summary>
 /// Configures multipart uploads and the private storage directory.

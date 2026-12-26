@@ -1,8 +1,8 @@
-using Nexo.DbContexts;
+using NexoSchool.DbContexts;
 using Laranet.EntityFrameworkCore.Extensions;
 using Microsoft.EntityFrameworkCore;
 
-namespace Nexo.Config;
+namespace NexoSchool.Config;
 
 /// <summary>
 /// DbContext registration, including the Laranet conventions that

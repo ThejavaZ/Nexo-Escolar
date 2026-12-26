@@ -1,4 +1,4 @@
-namespace Nexo.Routes;
+namespace NexoSchool.Routes;
 
 /// <summary>
 /// API routes, kept apart from web routes the way <c>routes/api.php</c> and

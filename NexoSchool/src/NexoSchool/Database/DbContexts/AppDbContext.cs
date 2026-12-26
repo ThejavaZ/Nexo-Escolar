@@ -1,10 +1,10 @@
 using Laranet.EntityFrameworkCore.Extensions;
-using Nexo.Models;
+using NexoSchool.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
-namespace Nexo.DbContexts;
+namespace NexoSchool.DbContexts;
 
 /// <summary>
 /// The application database context. Identity owns the user, role, and token tables;

@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace Nexo.App.Http.Requests;
+namespace NexoSchool.App.Http.Requests;
 
 /// <summary>
 /// Payload for updating a user. The password is absent on purpose: changing it is a

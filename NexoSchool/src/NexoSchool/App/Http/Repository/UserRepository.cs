@@ -1,13 +1,13 @@
-using Nexo.Common;
-using Nexo.DbContexts;
-using Nexo.Models;
+using NexoSchool.Common;
+using NexoSchool.DbContexts;
+using NexoSchool.Models;
 using Laranet.Data.Extensions;
 using Laranet.Data.Pagination;
 using Laranet.Data.Sorting;
 using Laranet.EntityFrameworkCore.Extensions;
 using Microsoft.EntityFrameworkCore;
 
-namespace Nexo.App.Http.Repository;
+namespace NexoSchool.App.Http.Repository;
 
 /// <summary>
 /// Data access for <see cref="User"/>. Replace with your own pattern if the project

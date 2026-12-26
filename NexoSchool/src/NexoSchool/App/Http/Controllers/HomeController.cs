@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 
-namespace Nexo.App.Http.Controllers;
+namespace NexoSchool.App.Http.Controllers;
 
 /// <summary>
 /// Serves the Laranet welcome page from the conventional route in <c>Routes/Web.cs</c>.

@@ -1,11 +1,11 @@
-using Nexo.App.Http.Repository;
-using Nexo.Common;
-using Nexo.Models;
-using Nexo.Services.Interfaces;
+using NexoSchool.App.Http.Repository;
+using NexoSchool.Common;
+using NexoSchool.Models;
+using NexoSchool.Services.Interfaces;
 using Laranet.Data.Pagination;
 using Microsoft.AspNetCore.Identity;
 
-namespace Nexo.Services;
+namespace NexoSchool.Services;
 
 /// <summary>
 /// User use cases. Business rules live here, not in the controllers.

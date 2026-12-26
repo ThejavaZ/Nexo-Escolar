@@ -1,4 +1,4 @@
-namespace Nexo.Routes;
+namespace NexoSchool.Routes;
 
 /// <summary>
 /// Web routes and view endpoints, kept apart from <see cref="Api"/>.

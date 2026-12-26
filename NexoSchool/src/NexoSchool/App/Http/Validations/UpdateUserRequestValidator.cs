@@ -1,7 +1,7 @@
-using Nexo.App.Http.Requests;
+using NexoSchool.App.Http.Requests;
 using FluentValidation;
 
-namespace Nexo.App.Http.Validations;
+namespace NexoSchool.App.Http.Validations;
 
 /// <summary>
 /// Rules for updating a user. Mirrors <see cref="StoreUserRequestValidator"/> except

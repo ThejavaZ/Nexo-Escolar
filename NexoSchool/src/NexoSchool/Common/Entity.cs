@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using Laranet.EntityFrameworkCore.Conventions;
 
-namespace Nexo.Common;
+namespace NexoSchool.Common;
 
 /// <summary>
 /// Base class for domain entities. Timestamps and soft-delete flags are maintained by

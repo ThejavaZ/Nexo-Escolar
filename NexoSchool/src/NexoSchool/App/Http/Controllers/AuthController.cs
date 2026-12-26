@@ -1,11 +1,11 @@
 using System.Security.Claims;
-using Nexo.Config;
-using Nexo.Models;
+using NexoSchool.Config;
+using NexoSchool.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
-namespace Nexo.App.Http.Controllers;
+namespace NexoSchool.App.Http.Controllers;
 
 /// <summary>
 /// Registration and login. Identity owns credential storage and verification;

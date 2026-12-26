@@ -1,8 +1,8 @@
-using Nexo.Models;
+using NexoSchool.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace Nexo.Database.Configurations;
+namespace NexoSchool.Database.Configurations;
 
 /// <summary>
 /// Adds the domain columns and indexes to the Identity user table. Discovered by

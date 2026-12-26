@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.OpenApi;
 using Microsoft.OpenApi;
 using Scalar.AspNetCore;
 
-namespace Nexo.Config;
+namespace NexoSchool.Config;
 
 /// <summary>
 /// Registers the OpenAPI document and its interactive reference UI.
@@ -21,7 +21,7 @@ public static class OpenApiConfig
             {
                 document.Info = new OpenApiInfo
                 {
-                    Title = "Nexo API",
+                    Title = "NexoSchool API",
                     Version = "v1",
                     Description = """
                         HTTP API.

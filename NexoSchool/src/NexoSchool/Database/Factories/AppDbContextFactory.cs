@@ -1,10 +1,10 @@
 using System.Reflection;
-using Nexo.DbContexts;
+using NexoSchool.DbContexts;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 using Microsoft.Extensions.Configuration;
 
-namespace Nexo.Database.Factories;
+namespace NexoSchool.Database.Factories;
 
 /// <summary>
 /// Design-time factory so <c>dotnet ef migrations</c> works without starting the app.

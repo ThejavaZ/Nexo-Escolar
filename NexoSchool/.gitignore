@@ -1,9 +1,0 @@
-bin/
-obj/
-.vs/
-*.user
-Storage/*
-!Storage/.gitkeep
-.env
-.env.*
-!.env.example

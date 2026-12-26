@@ -9,6 +9,7 @@ var builder = WebApplication.CreateBuilder(args);
 // One line per concern. Everything lives in Config/ so this file stays an index
 // rather than growing into the 300-line Program.cs nobody wants to read.
 builder.Services.AddDatabaseConfiguration(builder.Configuration, builder.Environment);
+builder.Services.AddPermissionConfiguration();
 builder.Services.AddIdentityConfiguration();
 builder.Services.AddAuthenticationConfiguration(builder.Configuration);
 builder.Services.AddCorsConfiguration(builder.Configuration, builder.Environment);
@@ -50,6 +51,7 @@ app.UseMiddlewareConfiguration();
 
 app.MapApiRoutes();
 app.MapWebRoutes();
+app.MapPermissionEndpoints();
 
 app.MapGet("/status", () => Results.Ok(new
 {
@@ -60,5 +62,7 @@ app.MapGet("/status", () => Results.Ok(new
 }));
 
 app.MapGet("/health", () => Results.Ok(new { Status = "healthy" }));
+
+
 
 app.Run();

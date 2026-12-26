@@ -3,6 +3,8 @@ using NexoSchool.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using Laranet.Permission;
+using Laranet.Permission.Entities;
 
 namespace NexoSchool.DbContexts;
 
@@ -11,8 +13,12 @@ namespace NexoSchool.DbContexts;
 /// entity-specific configuration lives in <c>Database/Configurations</c> and is applied
 /// by <see cref="ModelBuilder.ApplyConfigurationsFromAssembly(System.Reflection.Assembly)"/>.
 /// </summary>
-public sealed partial class AppDbContext : IdentityDbContext<User, IdentityRole, string>
+public sealed partial class AppDbContext : IdentityDbContext<User, IdentityRole, string>, IPermissionDbContext
 {
+    public DbSet<Laranet.Permission.Entities.Permission> Permissions => Set<Laranet.Permission.Entities.Permission>();
+    public DbSet<RolePermission> RolePermissions => Set<RolePermission>();
+    public DbSet<UserPermission> UserPermissions => Set<UserPermission>();
+
     public AppDbContext(DbContextOptions<AppDbContext> options)
         : base(options)
     {
@@ -21,6 +27,7 @@ public sealed partial class AppDbContext : IdentityDbContext<User, IdentityRole,
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+        modelBuilder.ApplyLaranetPermissions();
 
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
 

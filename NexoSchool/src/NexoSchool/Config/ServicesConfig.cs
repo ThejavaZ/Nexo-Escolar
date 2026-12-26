@@ -1,4 +1,6 @@
 using Nexo.App.Http.Repository;
+using Nexo.App.Services;
+using Nexo.App.Services.Interfaces;
 using Nexo.Database.Seeders;
 using Nexo.Services;
 using Nexo.Services.Interfaces;
@@ -20,6 +22,8 @@ public static class ServicesConfig
         // per request. A singleton would outlive it and hold a disposed context.
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<IUserService, UserService>();
+        services.AddScoped<IStudentRepository, StudentRepository>();
+        services.AddScoped<IStudentService, StudentService>();
         services.AddScoped<AdminSeeder>();
         services.AddSingleton(TimeProvider.System);
         services.AddSingleton<JwtTokenService>();
